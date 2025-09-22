@@ -2966,23 +2966,7 @@ var _reactRedux = require("react-redux");
 var _index = require("./src/Components/redux/store/index");
 var _indexDefault = parcelHelpers.interopDefault(_index);
 var _s = $RefreshSig$();
-/* My Food App structure will look like this, 
-            1) Header
-                - Logo
-                - Nav Items(right side)
-                - Cart
-            2) Body
-                - Search bar
-                - Restaurants List
-                    - Restaurant card
-                        - Image
-                        - Name
-                        - Rating
-            3) Footer
-                - Links
-                - Copyrights
-       
-*/ // AppLayout component to render: Header, Body and Footer Component
+
 const Grocery = /*#__PURE__*/ (0, _react.lazy)(()=>require("4cdeeb197a9f8d49"));
 _c = (0, _groceryDefault.default);
 const About = /*#__PURE__*/ (0, _react.lazy)(()=>"/src/Components/About");
