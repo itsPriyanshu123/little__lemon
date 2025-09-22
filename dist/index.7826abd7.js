@@ -2962,8 +2962,6 @@ var _error = require("./src/Components/Error");
 var _errorDefault = parcelHelpers.interopDefault(_error);
 var _grocery = require("./src/Components/Grocery");
 var _groceryDefault = parcelHelpers.interopDefault(_grocery);
-var _weather = require("./src/Components/Weather");
-var _weatherDefault = parcelHelpers.interopDefault(_weather);
 var _reactRedux = require("react-redux");
 var _index = require("./src/Components/redux/store/index");
 var _indexDefault = parcelHelpers.interopDefault(_index);
@@ -3079,19 +3077,11 @@ const router = (0, _reactRouterDom.createBrowserRouter)([
                     lineNumber: 77,
                     columnNumber: 18
                 }, undefined)
-            },
-            {
-                path: "/weather",
-                element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _weatherDefault.default), {}, void 0, false, {
-                    fileName: "App.js",
-                    lineNumber: 83,
-                    columnNumber: 17
-                }, undefined)
             }
         ],
         errorElement: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _errorDefault.default), {}, void 0, false, {
             fileName: "App.js",
-            lineNumber: 86,
+            lineNumber: 83,
             columnNumber: 18
         }, undefined)
     }
@@ -3103,12 +3093,12 @@ root.render(/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRedux.Provider), 
         router: router
     }, void 0, false, {
         fileName: "App.js",
-        lineNumber: 95,
+        lineNumber: 92,
         columnNumber: 1
     }, undefined)
 }, void 0, false, {
     fileName: "App.js",
-    lineNumber: 92,
+    lineNumber: 89,
     columnNumber: 3
 }, undefined));
 var _c, _c1, _c2;
@@ -3121,7 +3111,7 @@ $RefreshReg$(_c2, "AppLayout");
   window.$RefreshReg$ = prevRefreshReg;
   window.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"iTorj","react":"21dqq","react-dom/client":"lOjBx","react-router-dom":"9xmpe","./src/Components/Header":"fNIx6","./src/Components/Body":"6J35F","./src/Components/Restaurant":"k1zXK","./src/Components/About":"19tXb","./src/Components/Contact":"66EYZ","./src/Components/Error":"iQH4s","./src/Components/Grocery":"48qUe","./src/Components/Weather":"kpP5w","react-redux":"62sf7","./src/Components/redux/store/index":"1sV8k","4cdeeb197a9f8d49":"14i9c","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"km3Ru"}],"iTorj":[function(require,module,exports) {
+},{"react/jsx-dev-runtime":"iTorj","react":"21dqq","react-dom/client":"lOjBx","react-router-dom":"9xmpe","./src/Components/Header":"fNIx6","./src/Components/Body":"6J35F","./src/Components/Restaurant":"k1zXK","./src/Components/About":"19tXb","./src/Components/Contact":"66EYZ","./src/Components/Error":"iQH4s","./src/Components/Grocery":"48qUe","react-redux":"62sf7","./src/Components/redux/store/index":"1sV8k","4cdeeb197a9f8d49":"14i9c","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"km3Ru"}],"iTorj":[function(require,module,exports) {
 "use strict";
 module.exports = require("ee51401569654d91");
 
@@ -59516,7 +59506,7 @@ $RefreshReg$(_c, "About");
   window.$RefreshReg$ = prevRefreshReg;
   window.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"iTorj","react":"21dqq","./child_components/HistorySection":"JjRqv","./redux/slice/AboutReducer":"cSXMe","react-redux":"62sf7","./child_components/AboutFrom":"lSBWH","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"km3Ru"}],"JjRqv":[function(require,module,exports) {
+},{"react/jsx-dev-runtime":"iTorj","react":"21dqq","./child_components/HistorySection":"JjRqv","react-redux":"62sf7","./child_components/AboutFrom":"lSBWH","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"km3Ru"}],"JjRqv":[function(require,module,exports) {
 var $parcel$ReactRefreshHelpers$7292 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
 var prevRefreshReg = window.$RefreshReg$;
 var prevRefreshSig = window.$RefreshSig$;
@@ -276057,74 +276047,7 @@ $RefreshReg$(_c, "RightRedner");
   window.$RefreshReg$ = prevRefreshReg;
   window.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"iTorj","react":"21dqq","framer-motion":"5bZBB","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"km3Ru"}],"cSXMe":[function(require,module,exports) {
-var $parcel$ReactRefreshHelpers$c281 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
-var prevRefreshReg = window.$RefreshReg$;
-var prevRefreshSig = window.$RefreshSig$;
-$parcel$ReactRefreshHelpers$c281.prelude(module);
-
-try {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-parcelHelpers.export(exports, "fetchData", ()=>fetchData);
-var _toolkit = require("@reduxjs/toolkit");
-var _axios = require("axios"); // Import axios correctly
-var _axiosDefault = parcelHelpers.interopDefault(_axios);
-var _react = require("react");
-var _reactDefault = parcelHelpers.interopDefault(_react);
-const fetchData = (0, _toolkit.createAsyncThunk)("data/fetchData", async (_, thunkAPI)=>{
-    try {
-        const [postResponse, userResponse] = await Promise.all([
-            (0, _axiosDefault.default).get("https://jsonplaceholder.typicode.com/posts"),
-            (0, _axiosDefault.default).get("https://jsonplaceholder.typicode.com/users")
-        ]);
-        return {
-            post: postResponse?.data,
-            user: userResponse?.data
-        };
-    } catch (error) {
-        return thunkAPI.rejectWithValue(error.response?.data || error.message);
-    }
-});
-// About Reducer Slice
-const AboutReducer = (0, _toolkit.createSlice)({
-    name: "about",
-    initialState: {
-        aboutData: [],
-        count: 0,
-        error: null,
-        aboutReducer: null,
-        loading: false
-    },
-    reducers: {
-        increment: (state)=>{
-            state.count += 7;
-        }
-    },
-    extraReducers: (builder)=>{
-        builder.addCase(fetchData.pending, (state)=>{
-            state.loading = true;
-            state.error = null;
-        });
-        builder.addCase(fetchData.fulfilled, (state, action)=>{
-            state.loading = false;
-            state.aboutData = action.payload.post;
-            state.aboutReducer = action.payload.user;
-        });
-        builder.addCase(fetchData.rejected, (state, action)=>{
-            state.loading = false;
-            state.error = action.payload;
-        });
-    }
-});
-exports.default = AboutReducer.reducer; // Function for making the Sarathi Bank API request (separate from fetchData)
-
-  $parcel$ReactRefreshHelpers$c281.postlude(module);
-} finally {
-  window.$RefreshReg$ = prevRefreshReg;
-  window.$RefreshSig$ = prevRefreshSig;
-}
-},{"@reduxjs/toolkit":"fuua8","axios":"jo6P5","react":"21dqq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"km3Ru"}],"lSBWH":[function(require,module,exports) {
+},{"react/jsx-dev-runtime":"iTorj","react":"21dqq","framer-motion":"5bZBB","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"km3Ru"}],"lSBWH":[function(require,module,exports) {
 var $parcel$ReactRefreshHelpers$98e2 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
 var prevRefreshReg = window.$RefreshReg$;
 var prevRefreshSig = window.$RefreshSig$;
@@ -278902,149 +278825,24 @@ $RefreshReg$(_c, "Grocery");
   window.$RefreshReg$ = prevRefreshReg;
   window.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"iTorj","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"km3Ru"}],"kpP5w":[function(require,module,exports) {
-var $parcel$ReactRefreshHelpers$63f1 = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
-var prevRefreshReg = window.$RefreshReg$;
-var prevRefreshSig = window.$RefreshSig$;
-$parcel$ReactRefreshHelpers$63f1.prelude(module);
-
-try {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-parcelHelpers.export(exports, "default", ()=>Weather);
-var _jsxDevRuntime = require("react/jsx-dev-runtime");
-var _reactRedux = require("react-redux");
-var _weatherSlice = require("./redux/slice/weatherSlice");
-var _react = require("react");
-var _s = $RefreshSig$();
-function Weather() {
-    _s();
-    const { weatherData, weatherStatus } = (0, _reactRedux.useSelector)((state)=>state.weather);
-    console.log("weatheData", weatherData);
-    const dispatch = (0, _reactRedux.useDispatch)();
-    (0, _react.useEffect)(()=>{
-        if (weatherStatus == "idle") {
-            console.log("fetching weather data");
-            dispatch((0, _weatherSlice.fetchWeather)());
-        }
-    }, [
-        dispatch,
-        weatherStatus
-    ]);
-    console.log("component mounted");
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-        style: {
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            alignItems: "center",
-            height: "100vh",
-            background: "linear-gradient(to right, #ff004d, #ffcc33)",
-            color: "white",
-            fontSize: "2rem"
-        },
-        children: [
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h1", {
-                children: "Weather App"
-            }, void 0, false, {
-                fileName: "src/Components/Weather.js",
-                lineNumber: 31,
-                columnNumber: 9
-            }, this),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("input", {
-                type: "text",
-                placeholder: "Enter city name"
-            }, void 0, false, {
-                fileName: "src/Components/Weather.js",
-                lineNumber: 32,
-                columnNumber: 9
-            }, this),
-            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
-                children: "Get Weather"
-            }, void 0, false, {
-                fileName: "src/Components/Weather.js",
-                lineNumber: 33,
-                columnNumber: 9
-            }, this)
-        ]
-    }, void 0, true, {
-        fileName: "src/Components/Weather.js",
-        lineNumber: 21,
-        columnNumber: 7
-    }, this);
-}
-_s(Weather, "nzgRNgI+oLAgzqNKY5heKRrNDDg=", false, function() {
-    return [
-        (0, _reactRedux.useSelector),
-        (0, _reactRedux.useDispatch)
-    ];
-});
-_c = Weather;
-var _c;
-$RefreshReg$(_c, "Weather");
-
-  $parcel$ReactRefreshHelpers$63f1.postlude(module);
-} finally {
-  window.$RefreshReg$ = prevRefreshReg;
-  window.$RefreshSig$ = prevRefreshSig;
-}
-},{"react/jsx-dev-runtime":"iTorj","react-redux":"62sf7","./redux/slice/weatherSlice":"1atoN","react":"21dqq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"km3Ru"}],"1atoN":[function(require,module,exports) {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-parcelHelpers.export(exports, "fetchWeather", ()=>fetchWeather);
-var _toolkit = require("@reduxjs/toolkit");
-var _axios = require("axios");
-var _axiosDefault = parcelHelpers.interopDefault(_axios);
-// Replace with your OpenWeatherMap API key
-const API_KEY = "9163bd7e417296ad29660607bc105f79";
-const BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
-const fetchWeather = (0, _toolkit.createAsyncThunk)("weather/fetchWeather", async (city)=>{
-    const response = await (0, _axiosDefault.default).get(`${BASE_URL}?q=${city}&appid=${API_KEY}&units=metric`);
-    return response.data;
-});
-const weatherSlice = (0, _toolkit.createSlice)({
-    name: "weather",
-    initialState: {
-        weatherData: null,
-        weatherStatus: "idle",
-        error: null
-    },
-    reducers: {},
-    extraReducers: (builder)=>{
-        builder.addCase(fetchWeather.pending, (state)=>{
-            state.status = "loading";
-        }).addCase(fetchWeather.fulfilled, (state, action)=>{
-            state.status = "succeeded";
-            state.data = action.payload;
-        }).addCase(fetchWeather.rejected, (state, action)=>{
-            state.status = "failed";
-            state.error = action.error.message;
-        });
-    }
-});
-exports.default = weatherSlice.reducer;
-
-},{"@reduxjs/toolkit":"fuua8","axios":"jo6P5","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1sV8k":[function(require,module,exports) {
+},{"react/jsx-dev-runtime":"iTorj","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"km3Ru"}],"1sV8k":[function(require,module,exports) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _toolkit = require("@reduxjs/toolkit");
 var _bodyReducer = require("../slice/BodyReducer");
 var _bodyReducerDefault = parcelHelpers.interopDefault(_bodyReducer);
-var _weatherSlice = require("../slice/weatherSlice");
-var _weatherSliceDefault = parcelHelpers.interopDefault(_weatherSlice);
 var _cartSlice = require("../slice/CartSlice");
 var _cartSliceDefault = parcelHelpers.interopDefault(_cartSlice);
 const store = (0, _toolkit.configureStore)({
     reducer: {
         // Define your reducers here
         BodyReducer: (0, _bodyReducerDefault.default),
-        weather: (0, _weatherSliceDefault.default),
         cart: (0, _cartSliceDefault.default)
     }
 });
 exports.default = store;
 
-},{"@reduxjs/toolkit":"fuua8","../slice/BodyReducer":"fjFXr","../slice/weatherSlice":"1atoN","../slice/AboutReducer":"cSXMe","../slice/CartSlice":"jTCWR","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"14i9c":[function(require,module,exports) {
+},{"@reduxjs/toolkit":"fuua8","../slice/BodyReducer":"fjFXr","../slice/CartSlice":"jTCWR","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"14i9c":[function(require,module,exports) {
 module.exports = Promise.resolve(module.bundle.root("48qUe"));
 
 },{}]},["cIuSe","1xC6H","2Ew96"], "2Ew96", "parcelRequire9e17")

@@ -12,7 +12,7 @@ import Error from './src/Components/Error';
 import About from './src/Components/About';
 import Grocery from "./src/Components/Grocery";
 import { lazy } from "react";
-import Weather from "./src/Components/Weather";
+
 import { Provider } from "react-redux";
 import Store from "./src/Components/redux/store/index";
 
@@ -78,10 +78,7 @@ const router =createBrowserRouter([
         <Grocery />
       </Suspense>
       },
-      {
-        path: "/weather",
-        element:<Weather/>,
-      },
+
     ],
     errorElement:<Error />
   }
