@@ -1,7 +1,7 @@
 // import food from "../Images/burger-image.png";
 import { useState } from "react";
 import HistorySection from "./child_components/HistorySection";
-import { fetchData } from "./redux/slice/AboutReducer";
+
 import { useDispatch, useSelector } from 'react-redux';
 import AboutFrom from "./child_components/AboutFrom";
 
@@ -9,9 +9,9 @@ const About = () => {
 
   const [visible, setVisible] = useState(true);
   const dispatch = useDispatch();
-  useSelector=((aboutData,aboutReducer,loading,error)=>{
-    state=>state.about
-  })
+  const aboutData = useSelector((state) => state.about);
+  const { loading, error } = aboutData;
+
   // useEffect(()=>{
   //   dispatch(fetchData())
   // },[dispatch])

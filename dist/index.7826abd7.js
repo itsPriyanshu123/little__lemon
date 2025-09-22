@@ -59325,7 +59325,6 @@ var _jsxDevRuntime = require("react/jsx-dev-runtime");
 var _react = require("react");
 var _historySection = require("./child_components/HistorySection");
 var _historySectionDefault = parcelHelpers.interopDefault(_historySection);
-var _aboutReducer = require("./redux/slice/AboutReducer");
 var _reactRedux = require("react-redux");
 var _aboutFrom = require("./child_components/AboutFrom");
 var _aboutFromDefault = parcelHelpers.interopDefault(_aboutFrom);
@@ -59334,9 +59333,8 @@ const About = ()=>{
     _s();
     const [visible, setVisible] = (0, _react.useState)(true);
     const dispatch = (0, _reactRedux.useDispatch)();
-    useSelector = (aboutData, aboutReducer, loading, error)=>{
-        (state)=>state.about;
-    };
+    const aboutData = (0, _reactRedux.useSelector)((state)=>state.about);
+    const { loading, error } = aboutData;
     // useEffect(()=>{
     //   dispatch(fetchData())
     // },[dispatch])
@@ -59502,9 +59500,10 @@ const About = ()=>{
         columnNumber: 5
     }, undefined);
 };
-_s(About, "aqPCwgfU4sqP6xWhvXWHWiDv3XY=", false, function() {
+_s(About, "TttxBZ2QsuC5yM7x1+NyVQd5z3U=", false, function() {
     return [
-        (0, _reactRedux.useDispatch)
+        (0, _reactRedux.useDispatch),
+        (0, _reactRedux.useSelector)
     ];
 });
 _c = About;
@@ -279033,8 +279032,6 @@ var _bodyReducer = require("../slice/BodyReducer");
 var _bodyReducerDefault = parcelHelpers.interopDefault(_bodyReducer);
 var _weatherSlice = require("../slice/weatherSlice");
 var _weatherSliceDefault = parcelHelpers.interopDefault(_weatherSlice);
-var _aboutReducer = require("../slice/AboutReducer");
-var _aboutReducerDefault = parcelHelpers.interopDefault(_aboutReducer);
 var _cartSlice = require("../slice/CartSlice");
 var _cartSliceDefault = parcelHelpers.interopDefault(_cartSlice);
 const store = (0, _toolkit.configureStore)({
@@ -279042,7 +279039,6 @@ const store = (0, _toolkit.configureStore)({
         // Define your reducers here
         BodyReducer: (0, _bodyReducerDefault.default),
         weather: (0, _weatherSliceDefault.default),
-        about: (0, _aboutReducerDefault.default),
         cart: (0, _cartSliceDefault.default)
     }
 });
