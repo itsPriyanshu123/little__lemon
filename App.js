@@ -1,78 +1,73 @@
-
 import React, { lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
-import { createBrowserRouter,RouterProvider } from "react-router-dom";
-import { Outlet } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+
 import Header from './src/Components/Header';
 import Body from './src/Components/Body';
 import Restaurant from './src/Components/Restaurant';
-import About from './src/Components/About';
 import Contact from './src/Components/Contact';
 import Error from './src/Components/Error';
-import About from './src/Components/About';
-import Grocery from "./src/Components/Grocery";
-import { lazy } from "react";
 
 import { Provider } from "react-redux";
 import Store from "./src/Components/redux/store/index";
 
+// Lazy imports
+const About = lazy(() => import('./src/Components/About'));
+const Grocery = lazy(() => import('./src/Components/Grocery'));
 
-// AppLayout component to render: Header, Body and Footer Component
+// AppLayout component
 
-const Grocery=lazy(()=>import('/src/Components/Grocery'));
-const About = lazy(()=>('/src/Components/About'));
-const AppLayout = () => {
-
+  export default function AppLayout() {
   return (
-    <React.Fragment>
-      <Header  />
+    <>
+      <Header />
       <Outlet />
       {/* <Footer /> */}
-    </React.Fragment>
+    </>
   );
 };
-const router =createBrowserRouter([
+
+const router = createBrowserRouter([
   {
     path: "/",
-    element:<AppLayout />,
-    children:[
+    element: <AppLayout />,
+    children: [
       {
         path: "/",
-        element:<Body />,
+        element: <Body />,
       },
       {
         path: "/about",
-        element: <Suspense fallback={<h1>loading.....</h1>}>
-          <About />
-        </Suspense>,
+        element: (
+          <Suspense fallback={<h1>Loading About...</h1>}>
+            <About />
+          </Suspense>
+        ),
       },
       {
         path: "/contact",
-        element:<Contact/>,
+        element: <Contact />,
       },
       {
         path: "/restaurant/:id",
-        element:<Restaurant/>,
+        element: <Restaurant />,
       },
       {
         path: "/grocery",
-        element: <Suspense fallback={<h1>loading....</h1>}>
-        <Grocery />
-      </Suspense>
+        element: (
+          <Suspense fallback={<h1>Loading Grocery...</h1>}>
+            <Grocery />
+          </Suspense>
+        ),
       },
-
     ],
-    errorElement:<Error />
-  }
+    errorElement: <Error />,
+  },
+]);
 
-])
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <Provider store={Store}>
-
-
-<RouterProvider router={router}/>
-
+    <RouterProvider router={router} />
   </Provider>
 );
- 
