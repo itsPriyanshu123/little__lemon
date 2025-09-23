@@ -8,14 +8,19 @@ const CartSlice = createSlice({
   },
   reducers: {
     addToCart: (state, action) => {
-        
+
       state.cartItems.push(action.payload);
     },
     removeFromCart: (state, action) => {
-      state.cartItems = state.cartItems.filter(
-        (item) => item.id !== action.payload
+      const index = state.cartItems.findIndex(
+        (item) => item.id === action.payload
       );
+
+      if (index !== -1) {
+        state.cartItems.splice(index, 1);
+      }
     },
+
   },
 });
 

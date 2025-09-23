@@ -2965,42 +2965,38 @@ var _groceryDefault = parcelHelpers.interopDefault(_grocery);
 var _reactRedux = require("react-redux");
 var _index = require("./src/Components/redux/store/index");
 var _indexDefault = parcelHelpers.interopDefault(_index);
-var _s = $RefreshSig$();
-
+// AppLayout component to render: Header, Body and Footer Component
 const Grocery = /*#__PURE__*/ (0, _react.lazy)(()=>require("4cdeeb197a9f8d49"));
 _c = (0, _groceryDefault.default);
 const About = /*#__PURE__*/ (0, _react.lazy)(()=>"/src/Components/About");
 _c1 = (0, _aboutDefault.default);
 const AppLayout = ()=>{
-    _s();
-    const [count, setCount] = (0, _reactDefault.default).useState(0);
     return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactDefault.default).Fragment, {
         children: [
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _headerDefault.default), {}, void 0, false, {
                 fileName: "App.js",
-                lineNumber: 46,
+                lineNumber: 28,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRouterDom.Outlet), {}, void 0, false, {
                 fileName: "App.js",
-                lineNumber: 47,
+                lineNumber: 29,
                 columnNumber: 7
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "App.js",
-        lineNumber: 45,
+        lineNumber: 27,
         columnNumber: 5
     }, undefined);
 };
-_s(AppLayout, "oDgYfYHkD9Wkv4hrAPCkI/ev3YU=");
 _c2 = AppLayout;
 const router = (0, _reactRouterDom.createBrowserRouter)([
     {
         path: "/",
         element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(AppLayout, {}, void 0, false, {
             fileName: "App.js",
-            lineNumber: 55,
+            lineNumber: 37,
             columnNumber: 13
         }, undefined),
         children: [
@@ -3008,7 +3004,7 @@ const router = (0, _reactRouterDom.createBrowserRouter)([
                 path: "/",
                 element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _bodyDefault.default), {}, void 0, false, {
                     fileName: "App.js",
-                    lineNumber: 59,
+                    lineNumber: 41,
                     columnNumber: 17
                 }, undefined)
             },
@@ -3020,12 +3016,12 @@ const router = (0, _reactRouterDom.createBrowserRouter)([
                     }, void 0, false, void 0, void 0),
                     children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _aboutDefault.default), {}, void 0, false, {
                         fileName: "App.js",
-                        lineNumber: 64,
+                        lineNumber: 46,
                         columnNumber: 11
                     }, undefined)
                 }, void 0, false, {
                     fileName: "App.js",
-                    lineNumber: 63,
+                    lineNumber: 45,
                     columnNumber: 18
                 }, undefined)
             },
@@ -3033,7 +3029,7 @@ const router = (0, _reactRouterDom.createBrowserRouter)([
                 path: "/contact",
                 element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _contactDefault.default), {}, void 0, false, {
                     fileName: "App.js",
-                    lineNumber: 69,
+                    lineNumber: 51,
                     columnNumber: 17
                 }, undefined)
             },
@@ -3041,7 +3037,7 @@ const router = (0, _reactRouterDom.createBrowserRouter)([
                 path: "/restaurant/:id",
                 element: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _restaurantDefault.default), {}, void 0, false, {
                     fileName: "App.js",
-                    lineNumber: 73,
+                    lineNumber: 55,
                     columnNumber: 17
                 }, undefined)
             },
@@ -3053,19 +3049,19 @@ const router = (0, _reactRouterDom.createBrowserRouter)([
                     }, void 0, false, void 0, void 0),
                     children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _groceryDefault.default), {}, void 0, false, {
                         fileName: "App.js",
-                        lineNumber: 78,
+                        lineNumber: 60,
                         columnNumber: 9
                     }, undefined)
                 }, void 0, false, {
                     fileName: "App.js",
-                    lineNumber: 77,
+                    lineNumber: 59,
                     columnNumber: 18
                 }, undefined)
             }
         ],
         errorElement: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _errorDefault.default), {}, void 0, false, {
             fileName: "App.js",
-            lineNumber: 83,
+            lineNumber: 65,
             columnNumber: 18
         }, undefined)
     }
@@ -3077,12 +3073,12 @@ root.render(/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _reactRedux.Provider), 
         router: router
     }, void 0, false, {
         fileName: "App.js",
-        lineNumber: 92,
+        lineNumber: 74,
         columnNumber: 1
     }, undefined)
 }, void 0, false, {
     fileName: "App.js",
-    lineNumber: 89,
+    lineNumber: 71,
     columnNumber: 3
 }, undefined));
 var _c, _c1, _c2;
@@ -59278,7 +59274,8 @@ const CartSlice = (0, _toolkit.createSlice)({
             state.cartItems.push(action.payload);
         },
         removeFromCart: (state, action)=>{
-            state.cartItems = state.cartItems.filter((item)=>item.id !== action.payload);
+            const index = state.cartItems.findIndex((item)=>item.id === action.payload);
+            if (index !== -1) state.cartItems.splice(index, 1);
         }
     }
 });
